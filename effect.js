@@ -5,15 +5,32 @@ $(window).load(function(){
 $('document').ready(function(){
 		var vw;
 		$(window).resize(function(){
-			 vw = $(window).width()/2;
+			 vw = $(window).width();
+			 var balloonWidth = 100;
+			 var gap = 30;
+			 
+			 // Responsive balloon size and gap
+			 if (vw <= 480) {
+			 	balloonWidth = 60;
+			 	gap = 15;
+			 } else if (vw <= 768) {
+			 	balloonWidth = 80;
+			 	gap = 20;
+			 }
+			 
+			 // Calculate center position for group of 4-7 balloons
+			 var numBalloons = 4;
+			 var totalGroupWidth = (numBalloons * balloonWidth) + ((numBalloons - 1) * gap);
+			 var startLeft = (vw - totalGroupWidth) / 2;
+			 
 			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-			$('#b11').animate({top:240, left: vw-350},500);
-			$('#b22').animate({top:240, left: vw-250},500);
-			$('#b33').animate({top:240, left: vw-150},500);
-			$('#b44').animate({top:240, left: vw-50},500);
-			$('#b55').animate({top:240, left: vw+50},500);
-			$('#b66').animate({top:240, left: vw+150},500);
-			$('#b77').animate({top:240, left: vw+250},500);
+			$('#b11').animate({top:240, left: startLeft},500);
+			$('#b22').animate({top:240, left: startLeft + balloonWidth + gap},500);
+			$('#b33').animate({top:240, left: startLeft + (2 * (balloonWidth + gap))},500);
+			$('#b44').animate({top:240, left: startLeft + (3 * (balloonWidth + gap))},500);
+			$('#b55').animate({top:240, left: startLeft + (4 * (balloonWidth + gap))},500);
+			$('#b66').animate({top:240, left: startLeft + (5 * (balloonWidth + gap))},500);
+			$('#b77').animate({top:240, left: startLeft + (6 * (balloonWidth + gap))},500);
 		});
 
 	$('#turn_on').click(function(){
@@ -52,51 +69,51 @@ $('document').ready(function(){
 	});
 
 	function loopOne() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b1').animate({left:randleft,bottom:randtop},10000,function(){
 			loopOne();
 		});
 	}
 	function loopTwo() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b2').animate({left:randleft,bottom:randtop},10000,function(){
 			loopTwo();
 		});
 	}
 	function loopThree() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b3').animate({left:randleft,bottom:randtop},10000,function(){
 			loopThree();
 		});
 	}
 	function loopFour() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b4').animate({left:randleft,bottom:randtop},10000,function(){
 			loopFour();
 		});
 	}
 	function loopFive() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b5').animate({left:randleft,bottom:randtop},10000,function(){
 			loopFive();
 		});
 	}
 
 	function loopSix() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b6').animate({left:randleft,bottom:randtop},10000,function(){
 			loopSix();
 		});
 	}
 	function loopSeven() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
+		var randleft = Math.random() * ($(window).width() - 100);
+		var randtop = Math.random() * 500;
 		$('#b7').animate({left:randleft,bottom:randtop},10000,function(){
 			loopSeven();
 		});
@@ -140,7 +157,23 @@ $('document').ready(function(){
 
 		
 	$('#wish_message').click(function(){
-		 vw = $(window).width()/2;
+		 var vw = $(window).width();
+		 var balloonWidth = 100;
+		 var gap = 30;
+		 
+		 // Responsive balloon size and gap
+		 if (vw <= 480) {
+		 	balloonWidth = 60;
+		 	gap = 15;
+		 } else if (vw <= 768) {
+		 	balloonWidth = 80;
+		 	gap = 20;
+		 }
+		 
+		 // Calculate center position for group of 4 balloons
+		 var numBalloons = 4;
+		 var totalGroupWidth = (numBalloons * balloonWidth) + ((numBalloons - 1) * gap);
+		 var startLeft = (vw - totalGroupWidth) / 2;
 
 		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
 		$('#b1').attr('id','b11');
@@ -150,13 +183,15 @@ $('document').ready(function(){
 		$('#b5').attr('id','b55')
 		$('#b6').attr('id','b66')
 		$('#b7').attr('id','b77')
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
+		
+		// Position balloons centered as a group
+		$('#b11').animate({top:240, left: startLeft},500);
+		$('#b22').animate({top:240, left: startLeft + balloonWidth + gap},500);
+		$('#b33').animate({top:240, left: startLeft + (2 * (balloonWidth + gap))},500);
+		$('#b44').animate({top:240, left: startLeft + (3 * (balloonWidth + gap))},500);
+		$('#b55').animate({top:240, left: startLeft + (4 * (balloonWidth + gap))},500);
+		$('#b66').animate({top:240, left: startLeft + (5 * (balloonWidth + gap))},500);
+		$('#b77').animate({top:240, left: startLeft + (6 * (balloonWidth + gap))},500);
 		$('.balloons').css('opacity','0.9');
 		$('.balloons h2').fadeIn(3000);
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){

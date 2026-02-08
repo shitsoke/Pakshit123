@@ -1084,6 +1084,32 @@ audio {
 	height: 183px;
 	background-repeat: no-repeat no-repeat;
 	background-size: 100px 183px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Responsive balloon sizing */
+@media (max-width: 768px) {
+	.balloons {
+		width: 80px;
+		height: 146px;
+		background-size: 80px 146px;
+	}
+	.balloons h2 {
+		font-size: 35px !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.balloons {
+		width: 60px;
+		height: 110px;
+		background-size: 60px 110px;
+	}
+	.balloons h2 {
+		font-size: 25px !important;
+	}
 }
 .balloons h2 {
 	text-transform: uppercase;
@@ -1092,6 +1118,11 @@ audio {
 	color: #BF4136;
 	text-shadow: 5px 5px 5px #FFF;
 	display: none;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	width: 100%;
+	line-height: 1.2;
 }
 #b1,#b11 {
 	background-image: url('b1.png');
